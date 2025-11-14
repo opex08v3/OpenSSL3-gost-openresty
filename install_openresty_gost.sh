@@ -101,7 +101,6 @@ ExecStart=/usr/local/openresty/bin/openresty -g "daemon off;"
 ExecReload=/usr/local/openresty/bin/openresty -s reload
 ExecStop=/usr/local/openresty/bin/openresty -s stop
 WorkingDirectory=/usr/local/openresty
-Environment=OPENSSL_CONF=/usr/local/openssl-3.4.0/openssl.cnf
 Environment="LD_LIBRARY_PATH=/usr/local/openssl-3.4.0/lib64"
 Environment="OPENSSL_CONF=/usr/local/openssl-3.4.0/openssl.cnf"
 User=root
@@ -115,6 +114,9 @@ EOF
 
 systemctl daemon-reload
 systemctl enable openresty 2>/dev/null || true
+systemctl start openresty
+
+export OPENSSL_CONF=/usr/local/openssl-3.4.0/openssl.cnf
 
 # -----------------------------
 # GOST-сертификаты
